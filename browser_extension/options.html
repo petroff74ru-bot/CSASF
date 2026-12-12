@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSASF Browser Adapter — настройки</title>
+<style>body{font:14px system-ui;max-width:620px;margin:32px auto;padding:0 16px}label{display:block;margin:14px 0 5px}input{width:100%;padding:9px;box-sizing:border-box}button{padding:9px 14px;margin-top:16px}small{color:#555}</style>
+<h2>CSASF Browser Adapter</h2>
+<p>Настрой расширение для отдельного профиля Chrome. Не используй один profile ID для разных аккаунтов.</p>
+<label>Control Plane URL</label><input id="api" value="http://127.0.0.1:8000">
+<label>API Bearer token</label><input id="token" type="password" autocomplete="off">
+<label>Browser profile ID</label><input id="profile" placeholder="например work-account">
+<small>Создай профиль с mode=gui_extension через CSASF API и укажи его profile_id здесь. Расширение не читает cookies и пароли.</small><br>
+<button id="save">Сохранить</button><span id="status"></span>
+<script src="options.js"></script>
+</html>

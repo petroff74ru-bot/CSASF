@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://csasf.local/schemas/oicp-source-meta-v1.schema.json",
+  "title": "OICP Immutable Source Metadata Sidecar",
+  "type": "object",
+  "required": ["source_id", "sha256", "origin_uri", "captured_at", "author", "trust_tier", "origin_records", "immutable_metadata_sha256"],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "origin_uri": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "author": {"type": "string", "maxLength": 4096},
+    "trust_tier": {"type": "string", "minLength": 1, "maxLength": 256},
+    "immutable_metadata_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "original_name": {"type": "string", "maxLength": 256},
+    "media_type": {"type": "string", "maxLength": 256},
+    "parent_source_id": {"type": "string", "maxLength": 256},
+    "parent_source_ids": {"type": "array", "items": {"type": "string", "maxLength": 256}, "uniqueItems": true},
+    "origin_records": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["origin_uri", "captured_at", "author", "trust_tier"],
+        "properties": {
+          "origin_uri": {"type": "string", "minLength": 1, "maxLength": 4096},
+          "captured_at": {"type": "string", "format": "date-time"},
+          "author": {"type": "string", "maxLength": 4096},
+          "trust_tier": {"type": "string", "minLength": 1, "maxLength": 256},
+          "parent_source_id": {"type": "string", "maxLength": 256}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}

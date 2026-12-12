@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://csasf.local/schemas/review-result-v1.schema.json",
+  "title": "CSASF Review Result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "review_id", "project_id", "task_id", "workflow_run_id", "plan_revision", "verdict", "summary", "findings", "criteria_assessment", "uncertainties", "mechanical_findings", "reviewer_model", "started_at", "finished_at", "note"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "review_id": {"type": "string", "pattern": "^review_[a-f0-9]{16}$"},
+    "project_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "pattern": "^TASK-[A-F0-9]{8}$"},
+    "workflow_run_id": {"type": "string", "pattern": "^wf_[a-f0-9]{16}$"},
+    "plan_revision": {"type": "integer", "minimum": 1},
+    "verdict": {"enum": ["approve", "revision_required", "reject"]},
+    "summary": {"type": "string", "maxLength": 12000},
+    "findings": {"type": "array", "items": {"type": "object", "required": ["severity", "title", "details"], "additionalProperties": false, "properties": {"severity": {"enum": ["critical", "major", "minor", "info"]}, "title": {"type": "string"}, "details": {"type": "string"}}}},
+    "criteria_assessment": {"type": "array", "items": {"type": "object", "required": ["criterion", "status", "evidence"], "additionalProperties": false, "properties": {"criterion": {"type": "string"}, "status": {"enum": ["met", "not_met", "uncertain"]}, "evidence": {"type": "string"}}}},
+    "uncertainties": {"type": "array", "items": {"type": "string"}},
+    "mechanical_findings": {"type": "array"},
+    "reviewer_model": {"type": "string"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": "string", "format": "date-time"},
+    "note": {"type": "string"}
+  }
+}

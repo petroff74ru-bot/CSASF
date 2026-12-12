@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "CSASF Authenticated Browser Adapter",
+  "version": "1.1.0",
+  "description": "Human-confirmed browser actuation bridge for a dedicated Chrome profile.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_title": "CSASF Browser Adapter",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
